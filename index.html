@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR ARCHIVE — Cinematic Noir E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Noir Film Grain Overlay (15% opacity, mix-blend-overlay) -->
+  <div class="noir-grain-overlay" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       NAVBAR — Fixed, mix-blend-difference, px-6 py-8, 3rem desktop gap
+       ==================================================================== -->
+  <header class="site-navbar" role="banner">
+    <a href="#top" class="nav-brand" aria-label="NOIR ARCHIVE Home">
+      <span>NOIR</span><span class="nav-brand-thin">ARCHIVE</span>
+    </a>
+
+    <nav class="nav-links-desktop" aria-label="Primary Navigation">
+      <a href="#catalog" class="nav-link">Collection</a>
+      <a href="#manifesto" class="nav-link">Manifesto</a>
+      <button type="button" class="nav-link" data-open-modal="track">Track Order</button>
+      <button type="button" class="nav-link" data-open-modal="admin">Admin / API</button>
+      <button type="button" class="nav-link" id="desktopBagBtn" aria-label="Open Shopping Bag">
+        <span>Bag</span>
+        <span class="nav-bag-count" id="navBagCount">[0]</span>
+      </button>
+    </nav>
+
+    <div class="nav-mobile-actions">
+      <button type="button" class="nav-link" id="mobileBagBtn" aria-label="Open Shopping Bag">
+        <span class="nav-bag-count" id="mobileBagCount">BAG [0]</span>
+      </button>
+      <button
+        type="button"
+        class="nav-menu-btn"
+        id="mobileMenuOpenBtn"
+        aria-label="Open Navigation Menu"
+        aria-expanded="false"
+      >
+        <!-- Lucide Menu Icon -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="mono-label">NOIR ARCHIVE / NAVIGATION</span>
+      <button type="button" class="icon-close-btn" id="mobileMenuCloseBtn" aria-label="Close Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav" aria-label="Mobile Navigation">
+      <a href="#catalog" class="mobile-menu-link" data-close-mobile>Collection</a>
+      <a href="#manifesto" class="mobile-menu-link" data-close-mobile>Manifesto</a>
+      <button type="button" class="mobile-menu-link" data-open-modal="track" data-close-mobile>Track Order</button>
+      <button type="button" class="mobile-menu-link" data-open-modal="admin" data-close-mobile>Admin / API</button>
+      <button type="button" class="mobile-menu-link" id="mobileMenuBagBtn" data-close-mobile>Shopping Bag</button>
+    </nav>
+    <div class="mobile-menu-footer mono-label">
+      <span id="mobileApiBadge">SHEETS API</span>
+      <span>BANGKOK / STUDIO 01</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ====================================================================
+         IMMERSIVE HERO — 100vh (min-h: 857px), Scroll-Linked Zoom Header
+         ==================================================================== -->
+    <section class="hero-section" id="heroSection" aria-label="Cinematic Noir Hero">
+      <!-- Layer 1 (Back): Background photo + radial tint + scroll scale 1.0 -> 1.27 -->
+      <div class="hero-bg-layer">
+        <img
+          id="heroBgImage"
+          class="hero-bg-media"
+          src="assets/hero-noir.jpg"
+          alt="Minimalist brutalist architectural gallery interior"
+        />
+        <div class="hero-radial-tint"></div>
+      </div>
+
+      <!-- Subtle top index rail -->
+      <div class="hero-top-meta mono-label">
+        <span>EDITION 01 — DIRECT OBJECTS</span>
+        <button type="button" class="api-status-pill" data-open-modal="admin" title="Configure Google Sheets API">
+          <span class="status-square is-demo" id="apiStatusDot"></span>
+          <span id="apiStatusLabel">CONNECTING...</span>
+        </button>
+      </div>
+
+      <!-- Layer 2 (Mid) & Layer 3 (Overlay) -->
+      <div class="hero-center-stack">
+        <div class="hero-zoom-header" id="heroZoomHeader">
+          <h1 class="hero-main-heading">NOIR</h1>
+          <span class="hero-secondary-label" id="heroSecondaryLabel">Edition 01</span>
+        </div>
+      </div>
+
+      <!-- Bottom description (max-w-2xl, white/70%) -->
+      <div class="hero-bottom-block">
+        <p class="hero-description">
+          คอลเลกชันวัตถุสถาปัตยกรรมและงานออกแบบโมโนโครมระดับแกลเลอรี<br />เชื่อมต่อคลังสินค้าและระบบสั่งซื้อเรียลไทม์ผ่าน Google Apps Script &amp; Google Sheets API
+        </p>
+        <div class="hero-cta-row">
+          <a href="#catalog" class="btn-noir-solid-light">
+            <span>Explore Catalog</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="btn-noir-outline" data-open-modal="track">
+            <span>Track Order</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECT / PRODUCT GRID — #FFFFFF, py-24 px-6, 2-col 2rem gap
+         ==================================================================== -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="catalog-inner">
+        <div class="catalog-header">
+          <div class="catalog-title-row">
+            <h2 id="catalogHeading" class="catalog-heading">
+              <span class="catalog-heading-black">SELECTED</span><span class="catalog-heading-thin">WORKS</span>
+            </h2>
+            <div class="catalog-count-meta mono-label">
+              <span id="catalogCountText">06 OBJECTS</span>
+              <span>/</span>
+              <span id="catalogSourceText">LIVE SHEET</span>
+            </div>
+          </div>
+
+          <!-- Filter, Search, Sort & Live Sheet Sync -->
+          <div class="catalog-toolbar">
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product Categories">
+              <button type="button" class="category-tab is-active" data-category="ALL">ALL</button>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="search-field-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="SEARCH SKU / OBJECT..."
+                  aria-label="Search products"
+                />
+              </div>
+
+              <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                <option value="featured">SORT: FEATURED</option>
+                <option value="price-asc">PRICE: LOW → HIGH</option>
+                <option value="price-desc">PRICE: HIGH → LOW</option>
+                <option value="stock-desc">STOCK: AVAILABLE</option>
+              </select>
+
+              <button type="button" id="syncCatalogBtn" class="sync-btn" title="Reload from Google Sheets API">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                <span>SYNC</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Interactive Card Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <div class="product-card-skeleton"></div>
+          <div class="product-card-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MANIFESTO SECTION — #09090b, 100vh, 5vw-7vw Medium + animated line
+         ==================================================================== -->
+    <section class="manifesto-section" id="manifesto" aria-label="Brand Manifesto">
+      <div class="manifesto-inner">
+        <span class="manifesto-kicker mono-label">03 / ARCHITECTURAL PHILOSOPHY</span>
+        <blockquote class="manifesto-quote">
+          Form stripped to <em>shadow</em>, weight, and <em>permanence</em>.
+        </blockquote>
+        <div class="manifesto-line-track" aria-hidden="true">
+          <div class="manifesto-line"></div>
+        </div>
+        <p class="manifesto-subcopy">
+          ทุกชิ้นงานถูกคัดสรรในจำนวนจำกัด บันทึกสต็อกและคำสั่งซื้ออย่างโปร่งใสตรงสู่ฐานข้อมูล Google Sheets พร้อมส่งมอบจากสตูดิโอถึงมือคุณโดยไร้ตัวกลาง
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       PROJECT CONTACT FOOTER — #fafafa, py-20 px-6, 12vw START A PROJECT
+       ==================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <button type="button" class="footer-headline-trigger" data-open-modal="inquiry">
+        <span class="footer-headline-text">START A PROJECT</span>
+        <svg class="footer-headline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </button>
+
+      <div class="footer-grid">
+        <!-- Column 1: Social & Store links with wavy underline hover -->
+        <div class="footer-social-list">
+          <span class="mono-label" style="color: var(--fg-muted); margin-bottom: 0.4rem;">Channels</span>
+          <a href="#catalog" class="footer-wavy-link">Instagram</a>
+          <a href="#contact" class="footer-wavy-link" data-open-modal="inquiry">Bespoke Commission</a>
+          <button type="button" class="footer-wavy-link" data-open-modal="track">Track Order</button>
+          <button type="button" class="footer-wavy-link" data-open-modal="admin">Google Sheets API</button>
+        </div>
+
+        <!-- Column 2: Contact email (3xl font) -->
+        <div class="footer-email-col">
+          <span class="mono-label" style="color: var(--fg-muted);">Direct Studio Desk</span>
+          <a href="mailto:studio@noirarchive.co" class="footer-email-link" id="footerEmailLink">
+            studio@noirarchive.co
+          </a>
+        </div>
+
+        <!-- Column 3: Rights reserved aligned bottom-right -->
+        <div class="footer-rights-col">
+          <span class="footer-rights-text">© 2026 NOIR ARCHIVE. ALL RIGHTS RESERVED.</span>
+          <span class="footer-rights-text" id="footerModeInfo">POWERED BY GOOGLE APPS SCRIPT &amp; SHEETS API</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       SHARED BACKDROP
+       ==================================================================== -->
+  <div class="overlay-backdrop" id="overlayBackdrop" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       SLIDE-OVER SHOPPING BAG & CHECKOUT DRAWER
+       ==================================================================== -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-label" style="color: var(--fg-muted);">ORDER SYSTEM</span>
+        <h2 class="drawer-title" id="drawerTitle">SHOPPING BAG</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close Shopping Bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-steps">
+      <div class="drawer-step is-active" data-drawer-step="bag">01 / BAG</div>
+      <div class="drawer-step" data-drawer-step="checkout">02 / CHECKOUT</div>
+      <div class="drawer-step" data-drawer-step="receipt">03 / RECEIPT</div>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- ====================================================================
+       PRODUCT DETAIL MODAL
+       ==================================================================== -->
+  <div class="noir-modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="noir-modal-panel">
+      <div class="drawer-header">
+        <span class="mono-label" id="productModalMeta">OBJECT SPECIFICATION</span>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close Modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll-content" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       ORDER TRACKING MODAL
+       ==================================================================== -->
+  <div class="noir-modal" id="trackModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="noir-modal-panel is-narrow">
+      <div class="drawer-header">
+        <div>
+          <span class="mono-label" style="color: var(--fg-muted);">GOOGLE SHEETS LIVE QUERY</span>
+          <h2 class="drawer-title">TRACK ORDER</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close Track Order">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll-content" style="padding: 1.75rem;">
+        <form id="trackOrderForm" class="noir-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="trackOrderIdInput">Order ID *</label>
+              <input
+                type="text"
+                id="trackOrderIdInput"
+                class="form-input"
+                placeholder="เช่น NR-20261214-0001"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="trackPhoneInput">เบอร์โทรศัพท์ (ไม่บังคับ / 4 หลักท้าย)</label>
+              <input
+                type="tel"
+                id="trackPhoneInput"
+                class="form-input"
+                placeholder="08X-XXX-XXXX"
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn-noir-solid-light" id="trackSubmitBtn">CHECK ORDER STATUS</button>
+        </form>
+        <div id="trackResultArea" style="margin-top: 1.75rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       BESPOKE PROJECT INQUIRY MODAL ("START A PROJECT")
+       ==================================================================== -->
+  <div class="noir-modal" id="inquiryModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="noir-modal-panel is-narrow">
+      <div class="drawer-header">
+        <div>
+          <span class="mono-label" style="color: var(--fg-muted);">COMMISSION &amp; WHOLESALE</span>
+          <h2 class="drawer-title">START A PROJECT</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close Inquiry Modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll-content" style="padding: 1.75rem;">
+        <p style="font-size: 0.95rem; color: var(--fg-muted); margin-bottom: 1.5rem;">
+          ส่งคำขอสั่งผลิตพิเศษ สั่งซื้อจำนวนมาก หรือติดต่อสตูดิโอ ข้อมูลจะถูกบันทึกตรงเข้าสู่แท็บ <code style="color:#fff">Inquiries</code> ใน Google Sheets ทันที
+        </p>
+        <form id="inquiryForm" class="noir-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inqName">ชื่อ-นามสกุล *</label>
+              <input type="text" id="inqName" class="form-input" required placeholder="คุณ..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inqEmail">อีเมล *</label>
+              <input type="email" id="inqEmail" class="form-input" required placeholder="name@domain.com" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inqPhone">เบอร์โทรศัพท์</label>
+              <input type="tel" id="inqPhone" class="form-input" placeholder="08X-XXX-XXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inqSubject">หัวข้อ</label>
+              <select id="inqSubject" class="form-select">
+                <option value="Bespoke Commission">สั่งผลิตพิเศษ (Bespoke)</option>
+                <option value="Corporate / Wholesale">สั่งซื้อจำนวนมาก / องค์กร</option>
+                <option value="Gallery Exhibition">ติดต่อจัดแสดง / สื่อ</option>
+                <option value="General Inquiry">สอบถามทั่วไป</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inqMessage">รายละเอียด *</label>
+            <textarea id="inqMessage" class="form-textarea" required placeholder="ระบุจำนวน สเปก หรือรายละเอียดโครงการ..."></textarea>
+          </div>
+          <button type="submit" class="btn-noir-solid-light" id="inqSubmitBtn">SUBMIT TO STUDIO SHEET</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       ADMIN & GOOGLE SHEETS API STUDIO MODAL
+       ==================================================================== -->
+  <div class="noir-modal" id="adminModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="noir-modal-panel is-wide">
+      <div class="drawer-header">
+        <div>
+          <span class="mono-label" style="color: var(--fg-muted);">STORE OPERATIONS &amp; API BRIDGE</span>
+          <h2 class="drawer-title">ADMIN / GOOGLE SHEETS API</h2>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Close Admin Panel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-tabs" id="adminTabs">
+        <button type="button" class="admin-tab is-active" data-admin-tab="orders">01 / Orders</button>
+        <button type="button" class="admin-tab" data-admin-tab="products">02 / Products CRUD</button>
+        <button type="button" class="admin-tab" data-admin-tab="inquiries">03 / Inquiries</button>
+        <button type="button" class="admin-tab" data-admin-tab="api">04 / Sheets API Config</button>
+      </div>
+      <div class="modal-scroll-content" id="adminBody" style="padding: 1.75rem;"></div>
+    </div>
+  </div>
+
+  <!-- Architectural Toast Container -->
+  <div class="noir-toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
